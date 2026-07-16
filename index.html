@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="A student-designed coffee cup disposal guide for Brock University."
+  />
+  <title>Coffee Cup Disposal | Brock University</title>
+
+  <style>
+    :root {
+      --brock-red: #d60000;
+      --brock-red-dark: #a90000;
+      --ink: #3f4955;
+      --muted: #687381;
+      --line: #e4e7eb;
+      --soft: #f7f8fa;
+      --white: #ffffff;
+      --success-soft: #f2f8f4;
+      --warning-soft: #fff8ed;
+      --shadow: 0 10px 30px rgba(18, 30, 48, 0.08);
+      --radius: 18px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Inter, "Aptos", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: var(--brock-red);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 1000;
+      padding: 0.75rem 1rem;
+      background: var(--white);
+      color: var(--brock-red);
+      border: 2px solid var(--brock-red);
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--brock-red);
+      color: var(--white);
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-copy small {
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--brock-red);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(214, 0, 0, 0.08), transparent 34%),
+        linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+    }
+
+    .hero-grid {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(214, 0, 0, 0.08);
+      color: var(--brock-red-dark);
+      font-size: 0.83rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      color: var(--brock-red);
+      font-size: clamp(2.55rem, 6vw, 4.9rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 0;
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      color: var(--ink);
+    }
+
+    .hero-warning {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-left: 5px solid var(--brock-red);
+      background: var(--white);
+      border-radius: 0 12px 12px 0;
+      box-shadow: var(--shadow);
+      font-weight: 800;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 2px solid var(--brock-red);
+      text-decoration: none;
+      font-weight: 800;
+      transition: 0.2s ease;
+    }
+
+    .button-primary {
+      background: var(--brock-red);
+      color: var(--white);
+    }
+
+    .button-primary:hover,
+    .button-primary:focus-visible {
+      background: var(--brock-red-dark);
+      border-color: var(--brock-red-dark);
+      transform: translateY(-1px);
+    }
+
+    .button-secondary {
+      background: transparent;
+      color: var(--brock-red);
+    }
+
+    .button-secondary:hover,
+    .button-secondary:focus-visible {
+      background: rgba(214, 0, 0, 0.06);
+    }
+
+    .station-visual {
+      position: relative;
+      min-height: 400px;
+      display: grid;
+      place-items: center;
+    }
+
+    .station-card {
+      width: min(100%, 450px);
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .station-title {
+      margin: 0 0 18px;
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .station-openings {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .opening {
+      min-height: 178px;
+      padding: 18px 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--soft);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+    }
+
+    .opening-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--white);
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--brock-red);
+      color: var(--brock-red);
+    }
+
+    .opening span {
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    main section {
+      scroll-margin-top: 90px;
+    }
+
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-soft {
+      background: var(--soft);
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      margin: 0 0 10px;
+      color: var(--brock-red);
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      min-height: 330px;
+      padding: 30px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(20, 30, 44, 0.05);
+      overflow: hidden;
+    }
+
+    .step-number {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      color: rgba(214, 0, 0, 0.08);
+      font-size: 7rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .step-icon {
+      width: 72px;
+      height: 72px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      border-radius: 18px;
+      background: rgba(214, 0, 0, 0.08);
+      color: var(--brock-red);
+    }
+
+    .step-card h3 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-size: 1.45rem;
+    }
+
+    .step-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .step-card strong {
+      display: block;
+      color: var(--brock-red);
+      margin-bottom: 5px;
+    }
+
+    .slogan {
+      margin-top: 28px;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--brock-red);
+      color: var(--white);
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      letter-spacing: 0.01em;
+    }
+
+    .sorting-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sorting-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(20, 30, 44, 0.05);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+
+    th,
+    td {
+      padding: 18px 20px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--brock-red);
+      color: var(--white);
+      font-size: 0.92rem;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td:first-child {
+      font-weight: 800;
+    }
+
+    .mini-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(20, 30, 44, 0.05);
+    }
+
+    .mini-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+
+    .mini-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .callout {
+      margin-top: 18px;
+      padding: 17px 18px;
+      border-radius: 12px;
+      background: var(--warning-soft);
+      border: 1px solid #f3d9ad;
+    }
+
+    .callout strong {
+      color: #7a4b00;
+    }
+
+    .accordion-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .accordion {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 64px;
+      padding: 16px 20px;
+      border: 0;
+      background: var(--brock-red);
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      text-align: left;
+      font-weight: 900;
+      font-size: 1.03rem;
+    }
+
+    .accordion-trigger:hover,
+    .accordion-trigger:focus-visible {
+      background: var(--brock-red-dark);
+    }
+
+    .accordion-symbol {
+      font-size: 1.4rem;
+      line-height: 1;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .accordion-panel {
+      padding: 24px 28px 26px;
+      background: var(--white);
+    }
+
+    .accordion-panel[hidden] {
+      display: none;
+    }
+
+    .check-list,
+    .cross-list,
+    .tip-list,
+    .location-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 13px;
+    }
+
+    .check-list li,
+    .cross-list li,
+    .tip-list li,
+    .location-list li {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .check-list li::before,
+    .cross-list li::before,
+    .tip-list li::before,
+    .location-list li::before {
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      color: #176b3a;
+      background: #dff3e7;
+    }
+
+    .cross-list li::before {
+      content: "×";
+      color: #8b1e1e;
+      background: #f8dddd;
+    }
+
+    .tip-list li::before {
+      content: "•";
+      color: var(--brock-red);
+      background: rgba(214, 0, 0, 0.08);
+    }
+
+    .location-list li::before {
+      content: "⌖";
+      color: var(--brock-red);
+      background: rgba(214, 0, 0, 0.08);
+    }
+
+    .location-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .map-placeholder {
+      min-height: 330px;
+      padding: 28px;
+      border: 2px dashed #c9ced6;
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(214, 0, 0, 0.035), transparent),
+        var(--white);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .map-placeholder strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .process-item {
+      position: relative;
+      min-height: 150px;
+      padding: 24px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .process-item:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -19px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      color: var(--brock-red);
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: var(--success-soft);
+      border: 1px solid #cce4d5;
+      color: #2d5540;
+    }
+
+    .contact-band {
+      padding: 38px 0;
+      background: #242b33;
+      color: var(--white);
+    }
+
+    .contact-inner {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .contact-inner h2 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+
+    .contact-inner p {
+      margin: 0;
+      color: #c9d0d8;
+    }
+
+    .site-footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-inner {
+      width: min(calc(100% - 32px), var(--max-width));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(214, 0, 0, 0.08);
+      color: var(--brock-red-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    :focus-visible {
+      outline: 3px solid #ffbd4a;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .sorting-grid,
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card {
+        min-height: auto;
+      }
+
+      .process {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .process-item:nth-child(2)::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-inner {
+        min-height: 64px;
+      }
+
+      .brand-copy small {
+        display: none;
+      }
+
+      .station-openings {
+        grid-template-columns: 1fr;
+      }
+
+      .opening {
+        min-height: 132px;
+      }
+
+      .section {
+        padding: 54px 0;
+      }
+
+      .step-card,
+      .mini-card {
+        padding: 24px;
+      }
+
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .process-item:not(:last-child)::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -25px;
+        transform: translateX(50%);
+      }
+
+      .contact-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Coffee Cup Disposal home">
+        <span class="brand-mark" aria-hidden="true">BU</span>
+        <span class="brand-copy">
+          Coffee Cup Disposal
+          <small>Student prototype for Brock University</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#steps">How to sort</a>
+        <a href="#accepted">What goes where</a>
+        <a href="#locations">Locations</a>
+        <a href="#tips">Waste reduction</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Before You Toss</span>
+          <h1>Coffee Cup Disposal</h1>
+          <p class="hero-lead">
+            Separate the cup into its parts before disposal. Empty the liquid,
+            remove the plastic lid, and place each part in the correct opening.
+          </p>
+
+          <div class="hero-warning">
+            Coffee cups do not belong in regular blue recycling bins.
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#steps">See the 3 steps</a>
+            <a class="button button-secondary" href="#locations">Find a station</a>
+          </div>
+        </div>
+
+        <div class="station-visual" aria-label="Diagram of a coffee cup disposal station">
+          <div class="station-card">
+            <p class="station-title">Look for a station with three separate openings</p>
+
+            <div class="station-openings">
+              <div class="opening">
+                <div class="opening-icon" aria-hidden="true">
+                  <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+                    <path d="M24 5C24 5 12 20 12 29a12 12 0 0 0 24 0C36 20 24 5 24 5Z"
+                      stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span>Remaining liquid</span>
+              </div>
+
+              <div class="opening">
+                <div class="opening-icon" aria-hidden="true">
+                  <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                    <path d="M8 20h32M13 20l3-7h16l3 7M14 20l2 16h16l2-16"
+                      stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span>Plastic lid</span>
+              </div>
+
+              <div class="opening">
+                <div class="opening-icon" aria-hidden="true">
+                  <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                    <path d="M13 13h22l-2 28H15l-2-28ZM11 8h26"
+                      stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                      stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <span>Empty cup</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Before You Toss</h2>
+          <p>
+            Follow these three steps before reaching the waste station.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M24 5C24 5 12 20 12 29a12 12 0 0 0 24 0C36 20 24 5 24 5Z"
+                  stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Empty it</h3>
+            <p>
+              <strong>Pour out the drink.</strong>
+              Empty any remaining liquid into the liquid opening.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg width="44" height="44" viewBox="0 0 48 48" fill="none">
+                <path d="M8 20h32M13 20l3-7h16l3 7M14 20l2 16h16l2-16"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Separate it</h3>
+            <p>
+              <strong>Remove the plastic lid.</strong>
+              Place the lid into the separate lid opening.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="step-icon" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+                <path d="M13 13h22l-2 28H15l-2-28ZM11 8h26"
+                  stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Sort it</h3>
+            <p>
+              <strong>Place the empty cup in the cup opening.</strong>
+              Follow the pictures on the station if you are unsure.
+            </p>
+          </article>
+        </div>
+
+        <div class="slogan">Empty it. Separate it. Sort it.</div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="accepted">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Where does each part go?</h2>
+          <p>
+            Use the dedicated coffee cup station rather than regular blue recycling.
+          </p>
+        </div>
+
+        <div class="sorting-grid">
+          <div class="sorting-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Item</th>
+                  <th scope="col">Where it goes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Remaining drink</td>
+                  <td>Liquid opening</td>
+                </tr>
+                <tr>
+                  <td>Plastic coffee-cup lid</td>
+                  <td>Lid opening</td>
+                </tr>
+                <tr>
+                  <td>Empty disposable hot-drink cup</td>
+                  <td>Coffee cup opening</td>
+                </tr>
+                <tr>
+                  <td>Other packaging</td>
+                  <td>Follow the pictures on the nearby waste station</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="mini-card">
+            <h3>Quick reminder</h3>
+            <p>
+              Do not leave the lid attached. Do not place a cup containing liquid
+              into the cup opening.
+            </p>
+            <div class="callout">
+              <strong>Still unsure?</strong><br />
+              Match the item to the pictures already displayed on the waste station.
+            </div>
+          </aside>
+        </div>
+
+        <div class="accordion-list" style="margin-top: 28px;">
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="true"
+              aria-controls="acceptable-panel"
+              id="acceptable-button"
+            >
+              <span>Acceptable</span>
+              <span class="accordion-symbol" aria-hidden="true">−</span>
+            </button>
+
+            <div
+              class="accordion-panel"
+              id="acceptable-panel"
+              role="region"
+              aria-labelledby="acceptable-button"
+            >
+              <ul class="check-list">
+                <li>Empty disposable hot-drink cups</li>
+                <li>Paper-based coffee cups</li>
+                <li>Plastic coffee-cup lids placed in the separate lid opening</li>
+                <li>Remaining liquid emptied into the liquid opening</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="true"
+              aria-controls="not-acceptable-panel"
+              id="not-acceptable-button"
+            >
+              <span>Not acceptable</span>
+              <span class="accordion-symbol" aria-hidden="true">−</span>
+            </button>
+
+            <div
+              class="accordion-panel"
+              id="not-acceptable-panel"
+              role="region"
+              aria-labelledby="not-acceptable-button"
+            >
+              <ul class="cross-list">
+                <li>Coffee cups placed in regular blue recycling</li>
+                <li>Cups that still contain liquid</li>
+                <li>Plastic lids left attached to the cup</li>
+                <li>Food containers, bottles, cans or general garbage</li>
+              </ul>
+
+              <span class="tag">Confirm detailed material rules with Facilities Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="locations">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Find a Coffee Cup Station</h2>
+          <p>
+            Look for a station with separate openings for liquid, lids and empty cups.
+          </p>
+        </div>
+
+        <div class="location-layout">
+          <div class="map-placeholder">
+            <div>
+              <strong>Campus map or station photograph</strong>
+              Replace this placeholder with an approved Brock campus map,
+              an embedded map, or a photograph of the actual coffee cup station.
+            </div>
+          </div>
+
+          <aside class="mini-card">
+            <h3>Station locations</h3>
+            <ul class="location-list">
+              <li>Location 1 — confirm building and floor</li>
+              <li>Location 2 — confirm building and floor</li>
+              <li>Location 3 — confirm building and floor</li>
+            </ul>
+
+            <div class="callout">
+              <strong>Prototype note:</strong><br />
+              Confirm all station locations before publishing the final webpage.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="why">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why is this different?</h2>
+          <p>
+            Coffee cups require a dedicated collection process and should not be
+            treated like regular paper recycling.
+          </p>
+        </div>
+
+        <div class="process" aria-label="Simplified coffee cup processing journey">
+          <div class="process-item">Coffee cup station</div>
+          <div class="process-item">Separate collection</div>
+          <div class="process-item">Material processing</div>
+          <div class="process-item">Resource recovery</div>
+        </div>
+
+        <div class="notice">
+          Keep this explanation brief on the final webpage. The main goal is to help
+          students complete the correct disposal steps quickly.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tips">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Waste Reduction Tips</h2>
+          <p>
+            Correct sorting matters, but avoiding unnecessary disposable items is even better.
+          </p>
+        </div>
+
+        <div class="accordion-list">
+          <div class="accordion">
+            <button
+              class="accordion-trigger"
+              type="button"
+              aria-expanded="true"
+              aria-controls="tips-panel"
+              id="tips-button"
+            >
+              <span>Conservation tips</span>
+              <span class="accordion-symbol" aria-hidden="true">−</span>
+            </button>
+
+            <div
+              class="accordion-panel"
+              id="tips-panel"
+              role="region"
+              aria-labelledby="tips-button"
+            >
+              <ul class="tip-list">
+                <li>Bring a reusable mug when possible.</li>
+                <li>Take only the lids, sleeves and napkins you need.</li>
+                <li>Finish your drink before reaching the waste station.</li>
+                <li>Separate the cup parts before disposal.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band">
+      <div class="contact-inner">
+        <div>
+          <h2>Still unsure?</h2>
+          <p>Follow the pictures on the nearby waste station or contact campus services.</p>
+        </div>
+        <a class="button button-primary" href="mailto:sustainability@brocku.ca">
+          Contact campus services
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Student prototype — not an official Brock University webpage.</span>
+      <span>Designed for clear, accessible waste-sorting guidance.</span>
+    </div>
+  </footer>
+
+  <script>
+    const accordionButtons = document.querySelectorAll(".accordion-trigger");
+
+    accordionButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const panelId = button.getAttribute("aria-controls");
+        const panel = document.getElementById(panelId);
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        const symbol = button.querySelector(".accordion-symbol");
+
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        panel.hidden = isExpanded;
+        symbol.textContent = isExpanded ? "+" : "−";
+      });
+    });
+  </script>
+</body>
+</html>
